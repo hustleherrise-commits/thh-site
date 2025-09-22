@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hidden Nook - THN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #2c2c2c;
+            color: white;
+        }
+
+        /* Mobile-first responsive design */
+        .container {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .time {
+            color: white;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .back-nav {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .back-arrow {
+            margin-right: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .shop-now-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Navigation Menu */
+        .main-nav {
+            background: #3c3c3c;
+            padding: 0 20px;
+            border-bottom: 1px solid #555;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            overflow-x: auto;
+            padding: 16px 0;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 16px;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #ff6b9d;
+            border-bottom-color: #ff6b9d;
+        }
+
+        .nav-item:hover {
+            color: #ff6b9d;
+        }
+
+        /* Section management */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%234a4a4a"/><rect x="50" y="50" width="300" height="200" fill="%236b4423"/><rect x="70" y="70" width="50" height="80" fill="%238b6f47"/><rect x="140" y="60" width="40" height="90" fill="%23a0522d"/><rect x="200" y="80" width="60" height="70" fill="%238b4513"/><circle cx="320" cy="100" r="25" fill="%23ff69b4"/><rect x="280" y="130" width="80" height="40" fill="%235d4037"/></svg>');
+            background-size: cover;
+            background-position: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero .subtitle {
+            font-size: 16px;
+            margin-bottom: 24px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-shop-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 32px 20px;
+            background-color: #2c2c2c;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-arrow {
+            background: #444;
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .products-grid {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+        }
+
+        .product-card {
+            flex: none;
+            width: 200px;
+            background: #3c3c3c;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #555;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image.red {
+            background: linear-gradient(45deg, #d32f2f, #f44336);
+        }
+
+        .product-image.gray {
+            background: linear-gradient(45deg, #616161, #9e9e9e);
+        }
+
+        .product-image.wood {
+            background: linear-gradient(45deg, #5d4037, #8d6e63);
+        }
+
+        .product-placeholder {
+            width: 60%;
+            height: 60%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            color: white;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .low-stock {
+            font-size: 12px;
+            color: #ff6b9d;
+        }
+
+        /* Blog Section Styles */
+        .blog-section {
+            padding: 32px 20px;
+            background-color: #2c2c2c;
+        }
+
+        .blog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .blog-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .blog-tab {
+            background: #3c3c3c;
+            border: none;
+            color: #aaa;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .blog-tab.active {
+            background: #ff6b9d;
+            color: white;
+        }
+
+        .new-post-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .blog-posts-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .blog-post-card {
+            background: #3c3c3c;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .blog-post-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .post-status {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-draft {
+            background: #ffa726;
+            color: #fff;
+        }
+
+        .status-published {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .post-excerpt {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .post-action-btn {
+            background: #444;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .post-action-btn:hover {
+            background: #555;
+        }
+
+        .post-action-btn.primary {
+            background: #ff6b9d;
+        }
+
+        .post-action-btn.primary:hover {
+            background: #e91e63;
+        }
+
+        .post-action-btn.danger {
+            background: #f44336;
+        }
+
+        .post-action-btn.danger:hover {
+            background: #d32f2f;
+        }
+
+        /* Blog Editor Styles */
+        .blog-editor {
+            background: #3c3c3c;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .editor-title {
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .editor-btn {
+            background: #444;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .editor-btn.primary {
+            background: #ff6b9d;
+        }
+
+        .editor-btn.success {
+            background: #4caf50;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: white;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: #2c2c2c;
+            border: 1px solid #555;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        .form-textarea {
+            min-height: 200px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: #1a1a1a;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .newsletter p {
+            font-size: 16px;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 400px;
+            margin: 0 auto;
+            gap: 0;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #444;
+            background: #333;
+            color: white;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+
+        .newsletter-input::placeholder {
+            color: #888;
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .privacy-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 16px;
+        }
+
+        .privacy-text a {
+            color: #888;
+            text-decoration: underline;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #2c2c2c;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 300px;
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .products-grid {
+                gap: 12px;
+            }
+
+            .product-card {
+                width: 160px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .newsletter-input,
+            .newsletter-btn {
+                border-radius: 4px;
+            }
+
+            .blog-posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .editor-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .editor-actions {
+                justify-content: center;
+            }
+
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="status-bar">
+                <div class="time">12:03</div>
+                <div class="status-icons">
+                    <span>📶</span>
+                    <span>📶</span>
+                    <span>16</span>
+                </div>
+            </div>
+            <nav class="nav-header">
+                <a href="#" class="back-nav">
+                    <span class="back-arrow">◀</span>
+                    Squarespace
+                </a>
+                <div class="header-actions">
+                    <a href="#" class="shop-now-btn">Shop Now</a>
+                    <button class="icon-btn">🔍</button>
+                    <button class="icon-btn">🛒</button>
+                    <button class="icon-btn">☰</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <div class="nav-menu">
+                <button class="nav-item active" data-section="home">Home</button>
+                <button class="nav-item" data-section="products">Products</button>
+                <button class="nav-item" data-section="blog">Blog</button>
+                <button class="nav-item" data-section="about">About</button>
+                <button class="nav-item" data-section="contact">Contact</button>
+            </div>
+        </nav>
+
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>The Hidden Nook "THN"</h1>
+                    <div class="tagline">Discover the Magic</div>
+                    <div class="subtitle">of a Tidbit of Everything</div>
+                    <a href="#" class="hero-shop-btn">Shop now</a>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 class="section-title">Most popular</h2>
+                    <div class="nav-arrows">
+                        <button class="nav-arrow">‹</button>
+                        <button class="nav-arrow">›</button>
+                    </div>
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image red">
+                            <div class="product-placeholder"></div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Our Table™ 90-Inch Hem Stitch Border Table Runner in Red</div>
+                            <div class="product-price">$15.00</div>
+                            <div class="low-stock">Low stock</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image gray">
+                            <div class="product-placeholder"></div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">PopSockets PopCase phone case w/ integrated 12/12 Pro grip slide</div>
+                            <div class="product-price">$19.99</div>
+                            <div class="low-stock">Low stock</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image wood">
+                            <div class="product-placeholder"></div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Mother of Pearl Earrings A Whim?</div>
+                            <div class="product-price">$12.99</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter Section -->
+            <section class="newsletter">
+                <h2>Sign up to receive a 10% discount on</h2>
+                <p>your first purchase!</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Email" required>
+                    <button type="submit" class="newsletter-btn">Sign Up</button>
+                </form>
+                <p class="privacy-text">
+                    This form is protected by reCAPTCHA and the Google 
+                    <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply.
+                </p>
+            </section>
+        </div>
+
+        <!-- Blog Section -->
+        <div id="blog" class="section">
+            <section class="blog-section">
+                <div class="blog-header">
+                    <h2 class="section-title">Blog Management</h2>
+                    <button class="new-post-btn" onclick="openEditor()">✏️ New Post</button>
+                </div>
+
+                <div class="blog-tabs">
+                    <button class="blog-tab active" data-tab="all">All Posts</button>
+                    <button class="blog-tab" data-tab="published">Published</button>
+                    <button class="blog-tab" data-tab="drafts">Drafts</button>
+                </div>
+
+                <div id="blog-posts-container">
+                    <div class="empty-state">
+                        <h3>No blog posts yet</h3>
+                        <p>Click "New Post" to create your first blog post!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Other Sections (Placeholders) -->
+        <div id="products" class="section">
+            <section class="products-section">
+                <h2 class="section-title">All Products</h2>
+                <p style="color: #aaa; text-align: center; padding: 60px 20px;">Products section coming soon...</p>
+            </section>
+        </div>
+
+        <div id="about" class="section">
+            <section class="products-section">
+                <h2 class="section-title">About Us</h2>
+                <p style="color: #aaa; text-align: center; padding: 60px 20px;">About section coming soon...</p>
+            </section>
+        </div>
+
+        <div id="contact" class="section">
+            <section class="products-section">
+                <h2 class="section-title">Contact</h2>
+                <p style="color: #aaa; text-align: center; padding: 60px 20px;">Contact section coming soon...</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- Blog Editor Modal -->
+    <div id="blog-editor-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Blog Post</h3>
+                <button class="close-btn" onclick="closeEditor()">&times;</button>
+            </div>
+            
+            <form id="blog-post-form">
+                <input type="hidden" id="post-id" value="">
+                
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="post-title" class="form-input" placeholder="Enter blog post title..." required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Excerpt</label>
+                    <input type="text" id="post-excerpt" class="form-input" placeholder="Brief description of your post...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea id="post-content" class="form-input form-textarea" placeholder="Write your blog post content here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tags (comma-separated)</label>
+                    <input type="text" id="post-tags" class="form-input" placeholder="lifestyle, products, tips...">
+                </div>
+
+                <div class="editor-actions">
+                    <button type="button" class="editor-btn" onclick="saveDraft()">Save Draft</button>
+                    <button type="button" class="editor-btn primary" onclick="previewPost()">Preview</button>
+                    <button type="submit" class="editor-btn success">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Blog Management System
+        let blogPosts = [];
+        let currentEditId = null;
+        let activeTab = 'all';
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = item.getAttribute('data-section');
+                document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Blog tab functionality
+        document.querySelectorAll('.blog-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.blog-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeTab = tab.getAttribute('data-tab');
+                renderBlogPosts();
+            });
+        });
+
+        // Blog Editor Functions
+        function openEditor(postId = null) {
+            const modal = document.getElementById('blog-editor-modal');
+            const form = document.getElementById('blog-post-form');
+            
+            if (postId) {
+                const post = blogPosts.find(p => p.id === postId);
+                if (post) {
+                    document.getElementById('post-id').value = post.id;
+                    document.getElementById('post-title').value = post.title;
+                    document.getElementById('post-excerpt').value = post.excerpt;
+                    document.getElementById('post-content').value = post.content;
+                    document.getElementById('post-tags').value = post.tags.join(', ');
+                    document.querySelector('.modal-title').textContent = 'Edit Blog Post';
+                }
+                currentEditId = postId;
+            } else {
+                form.reset();
+                document.getElementById('post-id').value = '';
+                document.querySelector('.modal-title').textContent = 'Create New Blog Post';
+                currentEditId = null;
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeEditor() {
+            document.getElementById('blog-editor-modal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        function saveDraft() {
+            const title = document.getElementById('post-title').value;
+            const excerpt = document.getElementById('post-excerpt').value;
+            const content = document.getElementById('post-content').value;
+            const tags = document.getElementById('post-tags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+
+            if (!title.trim()) {
+                alert('Please enter a title for your post');
+                return;
+            }
+
+            const post = {
+                id: currentEditId || Date.now().toString(),
+                title: title.trim(),
+                excerpt: excerpt.trim() || content.substring(0, 100) + '...',
+                content: content.trim(),
+                tags: tags,
+                status: 'draft',
+                createdDate: currentEditId ? blogPosts.find(p => p.id === currentEditId).createdDate : new Date().toLocaleDateString(),
+                lastModified: new Date().toLocaleDateString()
+            };
+
+            if (currentEditId) {
+                const index = blogPosts.findIndex(p => p.id === currentEditId);
+                blogPosts[index] = post;
+            } else {
+                blogPosts.unshift(post);
+            }
+
+            renderBlogPosts();
+            closeEditor();
+            alert('Draft saved successfully!');
+        }
+
+        function previewPost() {
+            const title = document.getElementById('post-title').value;
+            const content = document.getElementById('post-content').value;
+
+            if (!title.trim() || !content.trim()) {
+                alert('Please enter both title and content to preview');
+                return;
+            }
+
+            // Simple preview in alert - in a real app, this would open a preview modal
+            alert(`Preview:\n\nTitle: ${title}\n\nContent: ${content.substring(0, 200)}...`);
+        }
+
+        // Blog Post Form Submission
+        document.getElementById('blog-post-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('post-title').value;
+            const excerpt = document.getElementById('post-excerpt').value;
+            const content = document.getElementById('post-content').value;
+            const tags = document.getElementById('post-tags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+
+            if (!title.trim() || !content.trim()) {
+                alert('Please enter both title and content');
+                return;
+            }
+
+            const post = {
+                id: currentEditId || Date.now().toString(),
+                title: title.trim(),
+                excerpt: excerpt.trim() || content.substring(0, 100) + '...',
+                content: content.trim(),
+                tags: tags,
+                status: 'published',
+                createdDate: currentEditId ? blogPosts.find(p => p.id === currentEditId).createdDate : new Date().toLocaleDateString(),
+                lastModified: new Date().toLocaleDateString(),
+                publishDate: new Date().toLocaleDateString()
+            };
+
+            if (currentEditId) {
+                const index = blogPosts.findIndex(p => p.id === currentEditId);
+                blogPosts[index] = post;
+            } else {
+                blogPosts.unshift(post);
+            }
+
+            renderBlogPosts();
+            closeEditor();
+            alert('Blog post published successfully!');
+        });
+
+        // Render Blog Posts
+        function renderBlogPosts() {
+            const container = document.getElementById('blog-posts-container');
+            
+            let filteredPosts = blogPosts;
+            if (activeTab === 'published') {
+                filteredPosts = blogPosts.filter(post => post.status === 'published');
+            } else if (activeTab === 'drafts') {
+                filteredPosts = blogPosts.filter(post => post.status === 'draft');
+            }
+
+            if (filteredPosts.length === 0) {
+                const tabName = activeTab === 'all' ? 'blog posts' : activeTab;
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No ${tabName} yet</h3>
+                        <p>Click "New Post" to create your first blog post!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const postsHTML = filteredPosts.map(post => `
+                <div class="blog-post-card">
+                    <div class="post-status status-${post.status}">
+                        ${post.status.charAt(0).toUpperCase() + post.status.slice(1)}
+                    </div>
+                    <h3 class="post-title">${post.title}</h3>
+                    <p class="post-excerpt">${post.excerpt}</p>
+                    <div class="post-meta">
+                        <span>Created: ${post.createdDate}</span>
+                        <span>Modified: ${post.lastModified}</span>
+                    </div>
+                    ${post.tags.length > 0 ? `
+                        <div class="post-tags" style="margin-bottom: 12px;">
+                            ${post.tags.map(tag => `<span style="background: #555; padding: 2px 6px; border-radius: 10px; font-size: 11px; margin-right: 4px;">${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="post-actions">
+                        <button class="post-action-btn primary" onclick="openEditor('${post.id}')">Edit</button>
+                        ${post.status === 'draft' ? 
+                            `<button class="post-action-btn" onclick="publishPost('${post.id}')">Publish</button>` :
+                            `<button class="post-action-btn" onclick="unpublishPost('${post.id}')">Unpublish</button>`
+                        }
+                        <button class="post-action-btn" onclick="duplicatePost('${post.id}')">Duplicate</button>
+                        <button class="post-action-btn danger" onclick="deletePost('${post.id}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `<div class="blog-posts-grid">${postsHTML}</div>`;
+        }
+
+        // Blog Post Actions
+        function publishPost(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (post) {
+                post.status = 'published';
+                post.publishDate = new Date().toLocaleDateString();
+                post.lastModified = new Date().toLocaleDateString();
+                renderBlogPosts();
+                alert('Post published successfully!');
+            }
+        }
+
+        function unpublishPost(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (post) {
+                post.status = 'draft';
+                post.lastModified = new Date().toLocaleDateString();
+                renderBlogPosts();
+                alert('Post moved to drafts');
+            }
+        }
+
+        function duplicatePost(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (post) {
+                const duplicatedPost = {
+                    ...post,
+                    id: Date.now().toString(),
+                    title: post.title + ' (Copy)',
+                    status: 'draft',
+                    createdDate: new Date().toLocaleDateString(),
+                    lastModified: new Date().toLocaleDateString()
+                };
+                blogPosts.unshift(duplicatedPost);
+                renderBlogPosts();
+                alert('Post duplicated successfully!');
+            }
+        }
+
+        function deletePost(id) {
+            if (confirm('Are you sure you want to delete this blog post? This action cannot be undone.')) {
+                blogPosts = blogPosts.filter(p => p.id !== id);
+                renderBlogPosts();
+                alert('Post deleted successfully');
+            }
+        }
+
+        // Initialize with some sample blog posts
+        function initializeSamplePosts() {
+            const samplePosts = [
+                {
+                    id: '1',
+                    title: 'Welcome to The Hidden Nook',
+                    excerpt: 'Discover the magic behind our curated collection of unique treasures and handpicked items.',
+                    content: 'Welcome to The Hidden Nook, where every item tells a story and every corner holds a treasure waiting to be discovered. Our journey began with a simple vision: to create a space where quality meets creativity, and where every customer can find something that speaks to their soul.\n\nFrom vintage-inspired home decor to modern accessories, we carefully curate each piece in our collection. Every item is chosen with love and attention to detail, ensuring that when you shop with us, you\'re not just buying a product – you\'re becoming part of our story.\n\nThank you for joining us on this adventure. We can\'t wait to help you discover your next favorite treasure!',
+                    tags: ['welcome', 'story', 'about'],
+                    status: 'published',
+                    createdDate: '9/10/2025',
+                    lastModified: '9/10/2025',
+                    publishDate: '9/10/2025'
+                },
+                {
+                    id: '2',
+                    title: 'Fall Collection Preview',
+                    excerpt: 'Get ready for autumn with our cozy new arrivals perfect for the changing season.',
+                    content: 'As the leaves begin to change and the air grows crisp, we\'re excited to unveil our Fall Collection. This season, we\'ve focused on bringing warmth and comfort into your home and wardrobe.\n\nOur fall lineup includes:\n- Soft, textured throw blankets in warm autumn hues\n- Handcrafted candles with seasonal scents like pumpkin spice and apple cinnamon\n- Vintage-inspired jewelry featuring earth tones and natural stones\n- Cozy home accessories that embrace the hygge lifestyle\n\nEach piece has been selected to help you create a space that feels like a warm hug during the cooler months ahead. Stay tuned for our official launch next week!',
+                    tags: ['fall', 'collection', 'seasonal', 'preview'],
+                    status: 'draft',
+                    createdDate: '9/12/2025',
+                    lastModified: '9/13/2025'
+                },
+                {
+                    id: '3',
+                    title: 'The Story Behind Our Best-Selling Table Runner',
+                    excerpt: 'Learn about the artisan craftsmanship and attention to detail that goes into creating our most popular home accent piece.',
+                    content: 'Our 90-inch Hem Stitch Border Table Runner has become one of our most beloved pieces, and today we want to share the story behind its creation.\n\nCrafted by skilled artisans who have perfected their technique over generations, each table runner is made from premium linen and features hand-finished hem stitch borders. The process takes several days from start to finish:\n\n1. The linen is carefully selected for its quality and texture\n2. Each piece is cut to precise measurements\n3. The signature hem stitch border is added by hand\n4. Final quality inspection ensures every runner meets our standards\n\nThe result is a piece that not only beautifies your dining space but also carries the legacy of traditional craftsmanship. It\'s no wonder our customers keep coming back for more colors!',
+                    tags: ['products', 'craftsmanship', 'behind-the-scenes'],
+                    status: 'published',
+                    createdDate: '9/8/2025',
+                    lastModified: '9/8/2025',
+                    publishDate: '9/8/2025'
+                }
+            ];
+
+            blogPosts = samplePosts;
+            renderBlogPosts();
+        }
+
+        // Simple carousel functionality
+        const navArrows = document.querySelectorAll('.nav-arrow');
+        const productsGrid = document.querySelector('.products-grid');
+        
+        navArrows.forEach((arrow, index) => {
+            arrow.addEventListener('click', () => {
+                const scrollAmount = 216; // card width + gap
+                if (index === 0) {
+                    productsGrid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                } else {
+                    productsGrid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-input').value;
+            if (email) {
+                alert('Thank you for subscribing! Check your email for your 10% discount code.');
+                document.querySelector('.newsletter-input').value = '';
+            }
+        });
+
+        // Smooth scrolling for shop now buttons
+        document.querySelectorAll('.shop-now-btn, .hero-shop-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('.products-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('blog-editor-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('blog-editor-modal')) {
+                closeEditor();
+            }
+        });
+
+        // Initialize the blog with sample posts
+        initializeSamplePosts();
